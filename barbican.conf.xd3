@@ -1,0 +1,73 @@
+[DEFAULT]
+debug = False
+log_dir = /var/log/kolla/barbican
+log_file = barbican-api.log
+bind_port = 9311
+bind_host = 10.0.1.73
+host_href = http://10.0.1.73:9311
+backlog = 4096
+db_auto_create = false
+transport_url = rabbit://openstack:kWIZJBIZ40CuBGaFlQRtObxVHk1Psx2XgEJqGH5w@10.0.1.73:5672//
+
+[database]
+connection = mysql+pymysql://barbican:lU20IFXU3jYJXquwf9057eR5RYAJXoyBaVbhpNrK@10.0.1.73:3306/barbican
+connection_recycle_time = 10
+max_pool_size = 1
+max_retries = -1
+
+[secretstore]
+namespace = barbican.secretstore.plugin
+enabled_secretstore_plugins = vault_plugin
+
+[crypto]
+namespace = barbican.crypto.plugin
+enabled_crypto_plugins = simple_crypto
+
+[simple_crypto_plugin]
+kek = 8Gh7wd5iErAi3wnhU2MLYGF1Zsspx-e3-p96XinSaQ0=
+
+[keystone_notifications]
+enable = true
+topic = barbican_notifications
+
+[keystone_authtoken]
+service_type = key-manager
+www_authenticate_uri = http://10.0.1.73:5000
+project_domain_id = default
+project_name = service
+user_domain_id = default
+username = barbican
+password = ogLolhUeEGfoN1cYQzLeODBNNu31VAQjNgWxRavw
+auth_url = http://10.0.1.73:5000
+auth_type = password
+cafile =
+region_name = RegionOne
+memcache_security_strategy = ENCRYPT
+memcache_secret_key = mBrPwyR94qGGZH0lMs4BtA5ITeRpiLGYYG93LOkg
+memcached_servers = 10.0.1.73:11211
+
+[oslo_messaging_notifications]
+transport_url = rabbit://openstack:kWIZJBIZ40CuBGaFlQRtObxVHk1Psx2XgEJqGH5w@10.0.1.73:5672//
+driver = noop
+
+[oslo_messaging_rabbit]
+use_queue_manager = true
+heartbeat_in_pthread = false
+rabbit_quorum_queue = true
+rabbit_stream_fanout = true
+rabbit_qos_prefetch_count = 1
+rabbit_transient_quorum_queue = true
+
+[oslo_middleware]
+enable_proxy_headers_parsing = true
+
+[oslo_concurrency]
+lock_path = /var/lib/barbican/tmp
+
+
+[vault_plugin]
+vault_url = http://10.0.1.73:8200
+approle_role_id = 8bf609ea-a8bf-07e7-1a3e-63b2cb596aea
+approle_secret_id = e8c043af-7e4d-add6-57e0-f231668876ac
+kv_mountpoint = secret
+use_ssl = False
